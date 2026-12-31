@@ -13,7 +13,7 @@ import NovaResultDisplay from "../components/NovaResultDisplay";
 import fetchNovaResult from "../services/NovaResult";
 import { getErrorMessage } from "../services/api";
 import ErrorMessage from "../components/ErrorMessage";
-import ResultBot from "../assets/botimg/result.gif";
+import BotAnimation from "../components/BotAnimation";
 import Typewriter from "typewriter-effect";
 
 const NovaForm = () => {
@@ -201,7 +201,7 @@ const NovaForm = () => {
             deleteSpeed: 1,
           }}
         /></h6>
-              <img src={ResultBot} alt="" width={300}/>
+              <BotAnimation name="result" width={300} />
             </div>
           </>
         )}

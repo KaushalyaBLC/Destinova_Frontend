@@ -31,7 +31,7 @@ const WisdomGateway = () => {
           property="og:description"
           content="Discover a wide range of educational opportunities in Sri Lanka, including state universities, private institutions, NVQ courses, and certificate programs. Empower your future with Destinova."
         />
-        <meta property="og:image" content="/assets/wisdom-gateway-banner.png" />
+        <meta property="og:image" content="https://destinova.project.chamathkaushalya.com/og-image.png" />
         <meta property="og:url" content="https://destinova.project.chamathkaushalya.com/wisdom-gateway" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import BotImg from "../assets/botimg/waitingbot.gif";
+import BotAnimation from "./BotAnimation";
 import Typewriter from "typewriter-effect";
 import { useNavigate } from "react-router-dom";
 import { segment } from "../services/api";
@@ -30,10 +30,10 @@ const CareerBot = () => {
   return (
     <div className="position-fixed bottom-0 start-0 m-3" style={{ zIndex: 1000 }}>
       <div className="container d-flex" style={{ width: "300px" }}>
-        <img
-          src={BotImg}
+        <BotAnimation
+          name="waiting"
           alt="Career Bot"
-          width="100"
+          width={100}
           className="mb-3 cursor-pointer"
           onClick={toggleInputVisibility}
         />

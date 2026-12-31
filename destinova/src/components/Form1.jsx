@@ -1,5 +1,5 @@
 import React from "react";
-import WaitingBot from "../assets/botimg/waitingbot.gif";
+import BotAnimation from "./BotAnimation";
 import Typewriter from "typewriter-effect";
 import { useNavigate } from "react-router-dom";
 
@@ -148,7 +148,7 @@ const Form1 = ({ personalData, setPersonalData, setFormPage }) => {
               deleteSpeed: 1,
             }}
           />
-          <img src={WaitingBot} alt="Nova Bot" width={300} />
+          <BotAnimation name="waiting" alt="Nova Bot" width={300} />
         </div>
       </div>
     </>

@@ -1,6 +1,6 @@
 import React from "react";
 import Typewriter from "typewriter-effect";
-import WaitingBot from "../assets/botimg/waitingbot.gif";
+import BotAnimation from "./BotAnimation";
 
 const Form2 = ({
   personalData,
@@ -203,7 +203,7 @@ const Form2 = ({
             deleteSpeed: 1,
           }}
         />
-        <img src={WaitingBot} alt="Nova Bot" width="300" />
+        <BotAnimation name="waiting" alt="Nova Bot" width={300} />
       </div>
     </div>
   );

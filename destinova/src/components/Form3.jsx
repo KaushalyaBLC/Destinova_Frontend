@@ -1,6 +1,6 @@
 import React from "react";
 import Typewriter from "typewriter-effect";
-import academicBot from "../assets/botimg/academic.gif";
+import BotAnimation from "./BotAnimation";
 
 const Form3 = ({ answers, setAnswers, personalData, setFormPage }) => {
   // Handle changes to answers
@@ -121,7 +121,7 @@ const Form3 = ({ answers, setAnswers, personalData, setFormPage }) => {
             deleteSpeed: 1,
           }}
         />
-        <img src={academicBot} alt="Nova Bot" width="300" />
+        <BotAnimation name="academic" alt="Nova Bot" width={300} />
       </div>
     </div>
   );

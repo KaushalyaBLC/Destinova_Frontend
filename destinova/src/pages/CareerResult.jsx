@@ -4,7 +4,7 @@ import api, { getErrorMessage, segment } from "../services/api";
 import styles from "./CareerResult.module.css";
 import NavigationBar from "../components/NavigationBar";
 import Footer from "../components/Footer";
-import BotImg from "../assets/botimg/waitingbot.gif";
+import BotAnimation from "../components/BotAnimation";
 import NotCareer from "../components/NotCareer";
 import ErrorMessage from "../components/ErrorMessage";
 import Typewriter from "typewriter-effect";
@@ -38,7 +38,7 @@ const CareerResult = () => {
           {loading ? (
             <div className="d-flex align-items-center justify-content-center text-center">
               <div>
-                <img src={BotImg} width="250" alt="Loading bot" />
+                <BotAnimation name="waiting" width={250} alt="Loading bot" />
                 <h6>
                   <Typewriter
                     options={{

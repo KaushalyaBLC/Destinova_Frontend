@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import style from "./NovaPage.module.css";
-import NovaBot from "../assets/botimg/bot.gif";
+import BotAnimation from "../components/BotAnimation";
 import NavigationBar from "../components/NavigationBar.jsx";
 import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";
@@ -34,7 +34,7 @@ const NovaPage = () => {
           property="og:description"
           content="Discover your true potential with Nova, Destinova's AI-powered career assessment tool. Get personalized insights, tailored career recommendations, and unlock your future."
         />
-        <meta property="og:image" content="/assets/botimg/bot.gif" />
+        <meta property="og:image" content="https://destinova.project.chamathkaushalya.com/og-image.png" />
         <meta property="og:url" content="https://destinova.project.chamathkaushalya.com/meet-nova" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
@@ -88,7 +88,7 @@ const NovaPage = () => {
               </div>
             </div>
             <div className="col-lg-4 d-flex justify-content-center align-items-center" data-aos="zoom-in">
-              <img src={NovaBot} width={300} alt="Nova Bot - AI Career Assistant" />
+              <BotAnimation name="bot" width={300} alt="Nova Bot - AI Career Assistant" />
             </div>
           </div>
         </section>
