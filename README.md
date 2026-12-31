@@ -2,6 +2,8 @@
 
 **Your Guiding Star to a Brighter Future!**
 
+**Live:** https://destinova.project.chamathkaushalya.com · **Backend:** https://github.com/KaushalyaBLC/Destinova_Backend
+
 Destinova is an AI-powered career guidance platform designed to help individuals in Sri Lanka explore career paths with confidence. The frontend is built using **React.js** for a dynamic and seamless user experience.
 
 ---
