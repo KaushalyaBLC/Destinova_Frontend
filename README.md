@@ -58,6 +58,7 @@ npm run dev
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Lint the code |
+| `npm test` | Run the component and unit tests (Vitest + Testing Library); CI runs lint, tests and build on every push |
 
 ---
 
