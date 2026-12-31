@@ -12,7 +12,6 @@ const Form1 = ({ personalData, setPersonalData, setFormPage }) => {
   // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Collected Data:", personalData);
     setFormPage(2); // Move to next form
   };
 

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Nav, Navbar } from "react-bootstrap";
 import { NavLink } from "react-router-dom";
-import styles from "./NavigationBar.module.css"; // Ensure you import custom styles if needed
+import "./NavigationBar.module.css";
 import Logo from "../assets/coloredlogo.png";
 
 const Header = () => {

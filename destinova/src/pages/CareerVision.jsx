@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import styles from "./CareerVision.module.css";
 import NavigationBar from "../components/NavigationBar";
 import { FaArrowRight } from "react-icons/fa";
@@ -43,7 +43,7 @@ const CareerVision = () => {
           content="Explore personalized career insights and industry trends with Career Vision. Discover pathways tailored to your skills and goals, and make informed career decisions with Destinova."
         />
         <meta property="og:image" content="/assets/career-vision-banner.png" />
-        <meta property="og:url" content="https://destinova.live/career-vision" />
+        <meta property="og:url" content="https://destinova.chamathkaushalya.com/career-vision" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
 

@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import NavigationBar from "../components/NavigationBar";
 import Footer from "../components/Footer";
 import styles from "./WisdomGateway.module.css";
@@ -32,7 +32,7 @@ const WisdomGateway = () => {
           content="Discover a wide range of educational opportunities in Sri Lanka, including state universities, private institutions, NVQ courses, and certificate programs. Empower your future with Destinova."
         />
         <meta property="og:image" content="/assets/wisdom-gateway-banner.png" />
-        <meta property="og:url" content="https://destinova.live/wisdom-gateway" />
+        <meta property="og:url" content="https://destinova.chamathkaushalya.com/wisdom-gateway" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
 

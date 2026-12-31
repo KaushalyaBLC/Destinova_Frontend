@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import Typewriter from "typewriter-effect";
 import academicBot from "../assets/botimg/search.gif";
 
-const Form5 = ({ answers, setAnswers, personalData, setFormPage }) => {
+const Form5 = ({ answers, setAnswers, setFormPage }) => {
   // Handle changes to answers
   const handleChange = (e) => {
     setAnswers({

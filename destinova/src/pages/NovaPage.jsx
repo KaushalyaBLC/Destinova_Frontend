@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import style from "./NovaPage.module.css";
 import NovaBot from "../assets/botimg/bot.gif";
 import NavigationBar from "../components/NavigationBar.jsx";
@@ -35,7 +35,7 @@ const NovaPage = () => {
           content="Discover your true potential with Nova, Destinova's AI-powered career assessment tool. Get personalized insights, tailored career recommendations, and unlock your future."
         />
         <meta property="og:image" content="/assets/botimg/bot.gif" />
-        <meta property="og:url" content="https://destinova.live/meet-nova" />
+        <meta property="og:url" content="https://destinova.chamathkaushalya.com/meet-nova" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
 

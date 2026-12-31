@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import NavigationBar from "../components/NavigationBar";
 import style from "./NovaForm.module.css";
 import Form1 from "../components/Form1";
@@ -10,26 +10,13 @@ import Form6 from "../components/Form6";
 import Form7 from "../components/Form7";
 import Footer from "../components/Footer";
 import NovaResultDisplay from "../components/NovaResultDisplay";
-import NovaResult from "../services/NovaResult";
+import fetchNovaResult from "../services/NovaResult";
+import { getErrorMessage } from "../services/api";
+import ErrorMessage from "../components/ErrorMessage";
 import ResultBot from "../assets/botimg/result.gif";
 import Typewriter from "typewriter-effect";
-import { useEffect } from "react";
-import axios from "axios";
 
 const NovaForm = () => {
- 
-  const [ip, setIp] = useState("Fetching...");
-
-  useEffect(() => {
-    axios.get("https://api64.ipify.org?format=json")
-      .then((response) => { 
-        const fetchedIp = response.data.ip;
-        setIp(fetchedIp); 
-        setPersonalData(prevData => ({ ...prevData, ip: fetchedIp }));
-      })
-      .catch((error) => console.error("Error fetching IP:", error));
-  }, []);
-
   const [formPage, setFormPage] = useState(1);
   const [personalData, setPersonalData] = useState({
     name: "",
@@ -37,7 +24,6 @@ const NovaForm = () => {
     telNo: "",
     bday: "",
     education: "",
-    ip: "",
   });
  
 
@@ -117,18 +103,23 @@ const NovaForm = () => {
   });
 
   const [results, setResults] = useState(null);
+  const [error, setError] = useState(null);
+  const [attempt, setAttempt] = useState(0);
 
- 
-
-  const handleAPI = () => {
-    NovaResult(personalData, educationDetails, answers, ip, setResults);
-  };
-
+  // Request the results once the last form page is submitted (and on retry).
+  // The form data no longer changes at this point, so it is not a dependency.
   useEffect(() => {
-    if (formPage === 8 && !results) {
-      handleAPI();
-    }
-  }, [formPage, results]);
+    if (formPage !== 8 || results) return undefined;
+    let cancelled = false;
+    setError(null);
+    fetchNovaResult(personalData, educationDetails, answers)
+      .then((data) => !cancelled && setResults(data))
+      .catch((err) => !cancelled && setError(getErrorMessage(err)));
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formPage, attempt]);
   return (
     <>
       <div className={style.novaform}>
@@ -192,7 +183,10 @@ const NovaForm = () => {
             />
           )}
     
-          {formPage === 8 && !results && (
+          {formPage === 8 && error && (
+            <ErrorMessage message={error} onRetry={() => setAttempt((n) => n + 1)} />
+          )}
+          {formPage === 8 && !results && !error && (
           <>
             <div >
               <h6 className="text-light text-center"> <Typewriter

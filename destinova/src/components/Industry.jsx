@@ -1,26 +1,34 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./Industry.module.css";
 import NavigationBar from "../components/NavigationBar";
-import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
+import api, { getErrorMessage, segment } from "../services/api";
 import Footer from "./Footer";
 import CareerBot from "./CareerBot";
 import Loading from "./Loading";
+import ErrorMessage from "./ErrorMessage";
 
 const Industry = () => {
   const { industry } = useParams();
   const [industryData, setIndustryData] = useState(null);
+  const [error, setError] = useState(null);
+  const [attempt, setAttempt] = useState(0);
   const navigate = useNavigate();
 
   useEffect(() => {
-    axios
-      .get(`https://destinova-backend.fly.dev/crystal/industry/${industry}`)
-      .then((response) => {
-        setIndustryData(response.data);
-        console.log(response.data);
-      })
-      .catch((error) => console.error("Error fetching industry data:", error));
-  }, [industry]);
+    let cancelled = false;
+    setError(null);
+    setIndustryData(null);
+    api
+      .get(`/crystal/industry/${segment(industry)}`)
+      .then((response) => !cancelled && setIndustryData(response.data))
+      .catch((err) => !cancelled && setError(getErrorMessage(err)));
+    return () => {
+      cancelled = true;
+    };
+  }, [industry, attempt]);
+
+  const openCluster = (name) => navigate(`/career-vision/industry/${segment(name)}`);
 
   return (
     <>
@@ -59,7 +67,7 @@ const Industry = () => {
                             <div
                               key={index}
                               className={`col-4 me-1 ${styles.cluster}`}
-                              onClick={() => navigate(`/career-vision/industry/${cluster.cluster_name}`)}
+                              onClick={() => openCluster(cluster.cluster_name)}
                               style={{ cursor: "pointer" }}
                             >
                               <h6>{cluster.cluster_name}</h6>
@@ -71,7 +79,7 @@ const Industry = () => {
                             <div
                               key={index + 3}
                               className={`col-4 me-1 ${styles.cluster}`}
-                              onClick={() => navigate(`/career-vision/industry/${cluster.cluster_name}`)}
+                              onClick={() => openCluster(cluster.cluster_name)}
                               style={{ cursor: "pointer" }}
                             >
                               <h6>{cluster.cluster_name}</h6>
@@ -96,6 +104,8 @@ const Industry = () => {
                   ))}
                 </div>
               </div>
+            ) : error ? (
+              <ErrorMessage message={error} onRetry={() => setAttempt((n) => n + 1)} />
             ) : (
               <Loading />
             )}

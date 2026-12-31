@@ -7,10 +7,10 @@ Destinova is an AI-powered career guidance platform designed to help individuals
 ---
 
 ## Features
-- **AI-Powered Assistance** – Integrated with **Gemini API** for career guidance.
+- **AI-Powered Assistance** – AI career guidance served by the [Destinova backend](https://github.com/KaushalyaBLC/Destinova_Backend).
 - **Career Insights** – Real-time job market trends and career path recommendations.
 - **Educational Resources** – Access to universities, vocational training, and certification programs.
-- **Responsive UI** – Built with **Tailwind CSS** for a modern and mobile-friendly experience.
+- **Responsive UI** – Built with **Bootstrap** for a modern and mobile-friendly experience.
 
 ---
 
@@ -18,7 +18,7 @@ Destinova is an AI-powered career guidance platform designed to help individuals
 - **Frontend**: React.js, Bootstrap CSS
 - **API Integration**: Axios
 - **Routing**: React Router
-- **Deployment**: Hosted on [destinova.live](https://destinova.live)
+- **Deployment**: Vercel
 
 ---
 
@@ -31,21 +31,37 @@ Ensure you have the following installed:
 
 ### Clone the Repository
 ```sh
- git clone (https://github.com/KaushalyaBLC/Destinova_Frontend.git)
- cd destinova
+git clone https://github.com/KaushalyaBLC/Destinova_Frontend.git
+cd Destinova_Frontend/destinova
 ```
 
 ### Install Dependencies
 ```sh
- npm install
+npm install
 ```
 
-
+### Configure the API (optional)
+The app uses the production backend (`https://destinova-backend.vercel.app`) by default.
+To use another backend, copy `.env.example` to `.env` and set `VITE_API_URL`,
+for example `http://localhost:3000` for a local backend.
 
 ### Start the Development Server
 ```sh
- npm run dev
+npm run dev
 ```
+
+### Other Scripts
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Lint the code |
+
+---
+
+## Deployment
+Hosted on Vercel from the `destinova` folder. Every push to `main` deploys to production.
+Set `VITE_API_URL` in the Vercel project only if the backend URL changes.
 
 ---
 

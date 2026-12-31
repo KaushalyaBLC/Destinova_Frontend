@@ -1,8 +1,7 @@
 import React, { useEffect } from "react";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import NavigationBar from "../components/NavigationBar";
 import Typewriter from "typewriter-effect";
-import peekBot from "../assets/botimg/peekbot.gif";
 import styles from "./HomePage.module.css"; // Import the CSS module
 import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";

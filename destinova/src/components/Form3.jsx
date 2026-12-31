@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from "react";
 import Typewriter from "typewriter-effect";
 import academicBot from "../assets/botimg/academic.gif";
 

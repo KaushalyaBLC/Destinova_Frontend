@@ -44,7 +44,6 @@ const Form2 = ({
   // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Education Details Submitted:", educationDetails);
     setFormPage(3); // Move to next form
   };
 

@@ -1,52 +1,49 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import styles from "./ClusterPage.module.css";
 import { useNavigate, useParams } from "react-router-dom";
-import axios from "axios";
+import api, { getErrorMessage, segment } from "../services/api";
 import NavigationBar from "../components/NavigationBar";
 import Footer from "../components/Footer";
 import CareerBot from "../components/CareerBot";
-import { Nav } from "react-bootstrap";
 import Loading from "../components/Loading";
+import ErrorMessage from "../components/ErrorMessage";
 
 const ClusterPage = () => {
   const { cluster } = useParams();
   const [clusterData, setClusterData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [attempt, setAttempt] = useState(0);
 
   const navigate = useNavigate();
 
   useEffect(() => {
-    axios
-      .get(`https://destinova-backend.fly.dev/crystal/cluster/${cluster}`)
-      .then((response) => {
-        setClusterData(response.data);
-        setLoading(false);
-      })
-      .catch((error) => {
-        console.error("Error fetching cluster data:", error);
-        setError("There was an error loading the data.");
-        setLoading(false);
-      });
-  }, [cluster]);
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+    api
+      .get(`/crystal/cluster/${segment(cluster)}`)
+      .then((response) => !cancelled && setClusterData(response.data))
+      .catch((err) => !cancelled && setError(getErrorMessage(err)))
+      .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
+    };
+  }, [cluster, attempt]);
 
-  if (loading) {
+  if (loading || error) {
     return (
       <>
         <NavigationBar />
         <div className={`${styles.content} container`}>
-          <Loading />
+          {error ? (
+            <ErrorMessage message={error} onRetry={() => setAttempt((n) => n + 1)} />
+          ) : (
+            <Loading />
+          )}
         </div>
         <Footer />
       </>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className={styles.error}>
-        <h2>{error}</h2>
-      </div>
     );
   }
 
@@ -114,10 +111,10 @@ const ClusterPage = () => {
                 </h4>
                 {clusterData?.career_paths?.map((career) => (
                   <div
-                    key={career._id}
+                    key={career._id ?? career.title}
                     className={styles.career}
                     onClick={() => {
-                      navigate(`/career-vision/career/${career.title}`);
+                      navigate(`/career-vision/career/${segment(career.title)}`);
                     }}
                   >
                     <h5>{career.title}</h5>

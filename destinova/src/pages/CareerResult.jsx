@@ -1,33 +1,34 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
+import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
+import api, { getErrorMessage, segment } from "../services/api";
 import styles from "./CareerResult.module.css";
 import NavigationBar from "../components/NavigationBar";
 import Footer from "../components/Footer";
 import BotImg from "../assets/botimg/waitingbot.gif";
 import NotCareer from "../components/NotCareer";
+import ErrorMessage from "../components/ErrorMessage";
 import Typewriter from "typewriter-effect";
 
 const CareerResult = () => {
   const [careerData, setCareerData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [attempt, setAttempt] = useState(0);
   const { career } = useParams();
 
   useEffect(() => {
-    const fetchCareerData = async () => {
-      try {
-        console.log("Fetching career data for:", career);
-        const response = await axios.get(`https://destinova-backend.fly.dev/crystal/career/${career}`);
-        setCareerData(response.data);
-      } catch (error) {
-        console.error("Error fetching career data:", error);
-      } finally {
-        setLoading(false);
-      }
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+    api
+      .get(`/crystal/career/${segment(career)}`)
+      .then((response) => !cancelled && setCareerData(response.data))
+      .catch((err) => !cancelled && setError(getErrorMessage(err)))
+      .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
     };
-
-    fetchCareerData();
-  }, [career]);
+  }, [career, attempt]);
 
   return (
     <>
@@ -51,6 +52,8 @@ const CareerResult = () => {
                 </h6>
               </div>
             </div>
+          ) : error ? (
+            <ErrorMessage message={error} onRetry={() => setAttempt((n) => n + 1)} />
           ) : careerData?.is_career ? (
             <div className="d-lg-flex">
               <div className="col-lg-5">

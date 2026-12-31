@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import BotImg from "../assets/botimg/waitingbot.gif";
 import Typewriter from "typewriter-effect";
 import { useNavigate } from "react-router-dom";
+import { segment } from "../services/api";
 
 const CareerBot = () => {
   const [career, setCareer] = useState("");
@@ -11,11 +12,12 @@ const CareerBot = () => {
 
   const handleInputChange = (e) => {
     setCareer(e.target.value);
+    setResponse("");
   };
 
   const handleSubmit = () => {
     if (career.trim()) {
-      navigate(`/career-vision/career/${career}`);
+      navigate(`/career-vision/career/${segment(career)}`);
     } else {
       setResponse("Please enter a career to search.");
     }
@@ -65,6 +67,7 @@ const CareerBot = () => {
               <button onClick={handleSubmit} className="btn btn-danger">
                 Ask
               </button>
+              {response && <p className="text-warning small mt-2 mb-0">{response}</p>}
             </div>
           )}
         </div>
