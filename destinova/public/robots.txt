@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://destinova.chamathkaushalya.com/sitemap.xml
+Sitemap: https://destinova.project.chamathkaushalya.com/sitemap.xml

@@ -35,7 +35,7 @@ const NovaPage = () => {
           content="Discover your true potential with Nova, Destinova's AI-powered career assessment tool. Get personalized insights, tailored career recommendations, and unlock your future."
         />
         <meta property="og:image" content="/assets/botimg/bot.gif" />
-        <meta property="og:url" content="https://destinova.chamathkaushalya.com/meet-nova" />
+        <meta property="og:url" content="https://destinova.project.chamathkaushalya.com/meet-nova" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
 

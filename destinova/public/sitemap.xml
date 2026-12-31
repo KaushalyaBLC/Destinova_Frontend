@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://destinova.chamathkaushalya.com/</loc>
+    <loc>https://destinova.project.chamathkaushalya.com/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://destinova.chamathkaushalya.com/meet-nova</loc>
+    <loc>https://destinova.project.chamathkaushalya.com/meet-nova</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://destinova.chamathkaushalya.com/meet-nova/form</loc>
+    <loc>https://destinova.project.chamathkaushalya.com/meet-nova/form</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://destinova.chamathkaushalya.com/career-vision</loc>
+    <loc>https://destinova.project.chamathkaushalya.com/career-vision</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://destinova.chamathkaushalya.com/career-vision/:industry</loc>
+    <loc>https://destinova.project.chamathkaushalya.com/career-vision/:industry</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://destinova.chamathkaushalya.com/career-vision/industry/:cluster</loc>
+    <loc>https://destinova.project.chamathkaushalya.com/career-vision/industry/:cluster</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://destinova.chamathkaushalya.com/career-vision/career/:career</loc>
+    <loc>https://destinova.project.chamathkaushalya.com/career-vision/career/:career</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://destinova.chamathkaushalya.com/wisdom-gateway</loc>
+    <loc>https://destinova.project.chamathkaushalya.com/wisdom-gateway</loc>
     <priority>0.9</priority>
   </url>
 </urlset>
